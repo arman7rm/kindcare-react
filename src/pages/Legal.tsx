@@ -72,6 +72,21 @@ const Legal: React.FC = () => {
           ISP, PCPT, NJ CAT tier and any BSP) from the individual, their family
           or guardian, and their Support Coordinator.
         </p>
+        <h3>Cookies and advertising</h3>
+        <p>
+          We advertise on Google. To see whether our ads lead to inquiries and
+          job applications, this website uses a Google tag that can set
+          cookies and tells Google Ads when a form is submitted. We don't send
+          the contents of the form to Google, and we don't use this information
+          to build advertising audiences. You can manage Google ad settings at{" "}
+          <a
+            href="https://adssettings.google.com"
+            className="text-fg underline underline-offset-2"
+          >
+            adssettings.google.com
+          </a>
+          .
+        </p>
         <h3>How we use it</h3>
         <p>
           We use this information to respond to inquiries, to plan, provide and

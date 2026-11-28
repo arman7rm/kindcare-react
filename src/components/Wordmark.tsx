@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logoMark from "../assets/logo-mark.png";
 
 interface WordmarkProps {
   tone?: "dark" | "light";
@@ -14,15 +15,20 @@ const Wordmark = ({ tone = "dark", onClick }: WordmarkProps) => {
       aria-label="KindCare Health Services home"
       className="flex items-center gap-2.5"
     >
+      {/* On the dark footer the teal mark sits on a white disc so it stays legible. */}
       <span
-        className={`grid size-8 place-items-center rounded-full ${
-          light ? "bg-sprout text-forest" : "bg-leaf text-pale"
+        className={`grid shrink-0 place-items-center ${
+          light ? "size-9 rounded-full bg-white" : "size-9"
         }`}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
-          <path d="M12 3 3 10.2V21h6.5v-5.5h5V21H21V10.2L12 3Z" />
-        </svg>
+        <img
+          src={logoMark}
+          alt=""
+          width={137}
+          height={128}
+          className={light ? "h-6 w-auto" : "h-8 w-auto"}
+        />
       </span>
       <span
         className={`font-serif text-[22px] leading-none tracking-[-0.03em] ${

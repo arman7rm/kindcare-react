@@ -7,6 +7,7 @@ import {
   SectionHeading,
 } from "../components/ui";
 import { COMPLIANCE, CONTACT } from "../content/site";
+import supportAtHome from "../assets/support-at-home.webp";
 
 const values = [
   {
@@ -50,6 +51,14 @@ const AboutUs: React.FC = () => {
             <h2 className="text-fg text-[clamp(30px,3.4vw,50px)] leading-[1.1]">
               Support that respects the person
             </h2>
+            <img
+              src={supportAtHome}
+              alt="A support worker walking alongside a woman as she steps out of her front door"
+              width={600}
+              height={333}
+              loading="lazy"
+              className="mt-10 aspect-[600/333] w-full rounded-3xl object-cover"
+            />
           </div>
           <div
             className="text-muted space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7"

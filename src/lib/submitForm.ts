@@ -1,4 +1,5 @@
 import { FORM_ENDPOINT } from "../content/site";
+import { trackConversion } from "./analytics";
 
 /** Which sheet the Apps Script writes the submission to. */
 export type FormType = "client" | "dsp";
@@ -20,7 +21,10 @@ export async function submitForm(
       body: JSON.stringify({ formType, ...fields }),
     });
     const result = await response.json();
-    if (response.ok && result.result === "success") return null;
+    if (response.ok && result.result === "success") {
+      trackConversion(formType);
+      return null;
+    }
     return `Submission failed: ${result.message || "server error"}. Please try again or call us.`;
   } catch (error) {
     console.error("Form submission error:", error);

@@ -1,5 +1,6 @@
 import ServiceList from "../components/ServiceList";
 import HowToStart from "../components/HowToStart";
+import PatientForm from "../components/PatientForm";
 import {
   ButtonLink,
   CtaBand,
@@ -25,7 +26,9 @@ const Services: React.FC = () => {
         intro="KindCare Health Services is approved by the New Jersey Division of Developmental Disabilities (DDD) to provide the services below through the Supports Program and the Community Care Program."
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink to="/#patientform">Families: get started</ButtonLink>
+          <ButtonLink to="/services#patientform">
+            Families: get started
+          </ButtonLink>
           <ButtonLink to="/services#referrals" variant="outline">
             Refer a client <span aria-hidden="true">→</span>
           </ButtonLink>
@@ -91,6 +94,10 @@ const Services: React.FC = () => {
           </ul>
         </div>
       </Section>
+
+      {/* Families can request a call back without leaving this page (it is
+          also the landing page for Google Ads). */}
+      <PatientForm />
 
       <div id="referrals" className="scroll-mt-24">
         <CtaBand

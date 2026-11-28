@@ -20,6 +20,21 @@ export const CONTACT = {
 export const FORM_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbw4F7-nY-7IkFAW-fYn1alOrM9tmHxCqqTpT94ADTRAChVLS9-Bgf6CjMXgexpsB1v8/exec";
 
+/**
+ * Google Ads conversion tracking. While `id` is empty, no Google tag loads.
+ * In Google Ads: Goals > Conversions > (conversion action) > Tag setup >
+ * "Use Google tag": `id` is the "AW-…" ID, and each label is the part after
+ * the slash in that action's `send_to` value.
+ * Counted when a form submits successfully (see src/lib/analytics.ts).
+ */
+export const GOOGLE_ADS: { id: string; labels: Record<"client" | "dsp", string> } = {
+  id: "",
+  labels: {
+    client: "", // "Request a call back" form (Home, Services, Contact)
+    dsp: "", // "Apply to be a DSP" form (Careers)
+  },
+};
+
 export interface Service {
   id: string;
   title: string;
