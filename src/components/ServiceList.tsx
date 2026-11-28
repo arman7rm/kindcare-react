@@ -1,5 +1,24 @@
 import { SERVICES } from "../content/site";
 import { ArrowLink, Section, SectionHeading } from "./ui";
+import communityYoga from "../assets/community-yoga.webp";
+import gamesAtHome from "../assets/games-at-home.webp";
+import familyRespite from "../assets/family-respite.webp";
+
+/** One photo per service, keyed by service id. */
+const PHOTOS: Record<string, { src: string; alt: string }> = {
+  "community-based-supports": {
+    src: communityYoga,
+    alt: "A young woman with Down syndrome doing a yoga exercise alongside an instructor",
+  },
+  "individual-supports": {
+    src: gamesAtHome,
+    alt: "Two young adults, one using a wheelchair, laughing as they play video games at home",
+  },
+  respite: {
+    src: familyRespite,
+    alt: "A mother and her adult daughter with Down syndrome hugging and smiling",
+  },
+};
 
 /** Numbered list of DDD services. `detailed` shows the bullet points too. */
 const ServiceList = ({ detailed = false }: { detailed?: boolean }) => {
@@ -29,6 +48,16 @@ const ServiceList = ({ detailed = false }: { detailed?: boolean }) => {
                 </li>
               ))}
             </ul>
+            {PHOTOS[s.id] && (
+              <img
+                src={PHOTOS[s.id].src}
+                alt={PHOTOS[s.id].alt}
+                width={1200}
+                height={900}
+                loading="lazy"
+                className="mt-6 aspect-[4/3] w-full max-w-md rounded-3xl object-cover"
+              />
+            )}
           </div>
           <div className="lg:col-span-6">
             <p className="text-muted text-lg leading-relaxed">{s.summary}</p>
