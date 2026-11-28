@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ButtonLink, Container, Eyebrow } from "./ui";
-import CircleOfSupport from "./motion/CircleOfSupport";
+import heroFamily from "../assets/hero-family.webp";
+import heroFamilySmall from "../assets/hero-family-900.webp";
 import Marquee from "./motion/Marquee";
 import { COUNTIES } from "../content/site";
 
@@ -38,7 +39,7 @@ const Hero = () => {
   return (
     <>
       <Container className="pt-6 pb-12 sm:pt-10 lg:pt-16 lg:pb-20">
-        <div className="grid items-center gap-4 sm:gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Rise delay={0.1}>
               <Eyebrow>
@@ -63,7 +64,7 @@ const Hero = () => {
               </p>
             </Rise>
             <Rise delay={0.5}>
-              {/* Side by side even on phones, so the hero graphic fits on screen. */}
+              {/* Side by side even on phones, so the photo starts higher on screen. */}
               <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:flex sm:gap-3">
                 <ButtonLink to="/#patientform" padding="px-3 sm:px-6">
                   Families: get started
@@ -79,8 +80,28 @@ const Hero = () => {
             </Rise>
           </div>
 
-          <div className="mx-auto w-full max-w-[300px] px-8 sm:max-w-[460px] sm:px-14 lg:col-span-6 lg:max-w-none lg:px-0">
-            <CircleOfSupport />
+          <div className="lg:col-span-6">
+            <Rise delay={0.3}>
+              <figure className="relative">
+                <img
+                  src={heroFamily}
+                  srcSet={`${heroFamilySmall} 900w, ${heroFamily} 1600w`}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  width={1600}
+                  height={1067}
+                  fetchPriority="high"
+                  alt="A smiling mother and father sitting on the grass with their adult daughter, who has Down syndrome, leaning in between them"
+                  className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_-30px_rgb(22_33_26/0.45)]"
+                />
+                <figcaption className="bg-bg/90 text-fg absolute bottom-4 left-4 hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium backdrop-blur-sm sm:inline-flex">
+                  <span
+                    className="bg-mint size-2 rounded-full"
+                    aria-hidden="true"
+                  />
+                  Support that includes the whole family
+                </figcaption>
+              </figure>
+            </Rise>
           </div>
         </div>
       </Container>
