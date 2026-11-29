@@ -35,6 +35,12 @@ export const GOOGLE_ADS: { id: string; labels: Record<"client" | "dsp", string> 
   },
 };
 
+/** DSP pay shown on the Careers page. Keep in step with job posts and ads. */
+export const DSP_PAY = {
+  upTo: 25,
+  unit: "hour",
+};
+
 export interface Service {
   id: string;
   title: string;

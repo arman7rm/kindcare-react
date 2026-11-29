@@ -32,7 +32,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/careers": {
     title: `Careers: Direct Support Professionals | ${BRAND}`,
     description:
-      "Become a Direct Support Professional with KindCare. See what DSPs do, what you'll need, and apply online.",
+      "Become a Direct Support Professional with KindCare. Pay up to $25 an hour, flexible shifts in 11 New Jersey counties. Apply online.",
   },
   "/faq": {
     title: `FAQ | ${BRAND}`,

@@ -9,7 +9,7 @@ import {
   labelClass,
 } from "./form";
 import { readForm, submitForm } from "../lib/submitForm";
-import { COUNTIES } from "../content/site";
+import { COUNTIES, DSP_PAY } from "../content/site";
 
 const AVAILABILITY = ["Weekdays", "Evenings", "Weekends"];
 const EXPERIENCE = [
@@ -75,6 +75,48 @@ const DspApplicationForm = () => {
             and will contact you about next steps, including screening and
             training.
           </p>
+
+          <div className="bg-forest text-bg relative mt-10 max-w-md overflow-hidden rounded-3xl p-8 sm:p-10">
+            {/* Decorative rings */}
+            <span
+              aria-hidden="true"
+              className="border-sprout/15 absolute -top-16 -right-16 size-56 rounded-full border"
+            />
+            <span
+              aria-hidden="true"
+              className="border-sprout/25 absolute -top-6 -right-6 size-32 rounded-full border"
+            />
+            <p className="text-sprout relative text-xs font-medium tracking-[0.08em] uppercase">
+              Pay
+            </p>
+            <p className="relative mt-4 flex items-baseline gap-2">
+              <span className="text-bg/70 text-lg">Up to</span>
+              <span className="font-serif text-6xl font-light tracking-[-0.04em] sm:text-7xl">
+                ${DSP_PAY.upTo}
+              </span>
+              <span className="text-bg/70 text-lg">/ {DSP_PAY.unit}</span>
+            </p>
+            <ul className="text-bg/80 border-bg/15 relative mt-6 space-y-2 border-t pt-6 text-sm">
+              <li className="flex gap-3">
+                <span className="text-sprout" aria-hidden="true">
+                  —
+                </span>
+                Weekday, evening and weekend shifts
+              </li>
+              <li className="flex gap-3">
+                <span className="text-sprout" aria-hidden="true">
+                  —
+                </span>
+                Work in {COUNTIES.length} New Jersey counties
+              </li>
+              <li className="flex gap-3">
+                <span className="text-sprout" aria-hidden="true">
+                  —
+                </span>
+                We'll guide you through required DDD training
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7" data-aos="fade-up">
